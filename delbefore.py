@@ -1,26 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/env python
-from __future__ import annotations
-from pathlib import Path
-import sys
-from typing import Iterator
-
-
-def read_lines(path: Path) -> Iterator[str]:
-    with path.open(encoding="utf-8") as f:
-        for line in f:
-            yield line.strip()
-
-
-if __name__ == "__main__":
-    file_name = Path(sys.argv[1])
-    nl = []
-    target_char = sys.argv[2]
-    for stripped in read_lines(file_name):
-        if stripped and target_char in stripped:
-            indx = stripped.index(target_char)
-            cleaned = stripped[indx + 1 :]
-            nl.append(cleaned)
-        elif stripped:
-            nl.append(stripped)
-    if nl:
-        file_name.write_text("\n".join(nl), encoding="utf-8")
+# Compatibility launcher: source relocated to miscellaneous_review/delbefore.py.
+from pathlib import Path as _Path
+_source_file = _Path(__file__).parent / 'miscellaneous_review/delbefore.py'
+exec(compile(_source_file.read_bytes(), str(_source_file), 'exec'), globals())

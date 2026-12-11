@@ -1,56 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/env python
-
-"""
-Print the Requires-Dist entries of an installed package, or dump them all. With a package name the declared dependencies are printed one per line; without arguments every installed distribution is read and the mapping is written to requirements.json.
-
-Usage:
-    get_req [PACKAGE]
-
-Examples:
-    $ get_req requests $ get_req Runs as a script (python get_req.py) in the directory it should act on; the module can also be imported.
-
-"""
-
-from __future__ import annotations
-
-import json
-import sys
-from importlib.metadata import PackageNotFoundError, distributions, metadata
-from typing import TYPE_CHECKING
-from typing import Any
-
-
-def get_requires_dist(pkgname: Any):
-
-    try:
-        return metadata(pkgname).get_all("Requires-Dist") or []
-    except PackageNotFoundError:
-        return []
-
-
-def main() -> None:
-
-    if len(sys.argv) > 1:
-        pkgname = sys.argv[1]
-        deps = get_requires_dist(pkgname)
-
-        if not deps:
-            print(f"No Requires-Dist entries found for {pkgname}")
-        else:
-            print("\n".join(deps))
-    else:
-        requirements = {}
-
-        for dist in distributions():
-            name = dist.metadata.get("Name")
-            if name:
-                requirements[name] = dist.metadata.get_all("Requires-Dist") or []
-
-        with open("requirements.json", "w", encoding="utf-8") as f:
-            json.dump(requirements, f, indent=2, sort_keys=True)
-
-        print(f"Saved dependencies for {len(requirements)} packages to requirements.json")
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+'\nPrint the Requires-Dist entries of an installed package, or dump them all. With a package name the declared dependencies are printed one per line; without arguments every installed distribution is read and the mapping is written to requirements.json.\n\nUsage:\n    get_req [PACKAGE]\n\nExamples:\n    $ get_req requests $ get_req Runs as a script (python get_req.py) in the directory it should act on; the module can also be imported.\n\n'
+# Compatibility launcher: source relocated to python_dev_packaging/get_req.py.
+from pathlib import Path as _Path
+_source_file = _Path(__file__).parent / 'python_dev_packaging/get_req.py'
+exec(compile(_source_file.read_bytes(), str(_source_file), 'exec'), globals())

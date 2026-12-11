@@ -1,34 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/env python
-
-"""
-Join all non-empty lines of a file into a single line. Strips the line endings, concatenates the remaining text and appends one final newline, rewriting the file in place.
-
-Usage:
-    joinlines FILE
-
-Examples:
-    $ joinlines words.txt Runs as a script (python joinlines.py) in the directory it should act on; the module can also be imported.
-
-"""
-
-from __future__ import annotations
-
-from sys import argv
-from pathlib import Path
-
-
-def main() -> None:
-
-    from dh import atomic_write
-
-    nl = ""
-    with Path(argv[1]).open(encoding="utf-8") as f:
-        lines = f.readlines()
-        for line in lines:
-            if line.strip():
-                nl += line.strip("\n")
-    atomic_write(Path(argv[1]), nl + "\n", encoding="utf-8")
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+'\nJoin all non-empty lines of a file into a single line. Strips the line endings, concatenates the remaining text and appends one final newline, rewriting the file in place.\n\nUsage:\n    joinlines FILE\n\nExamples:\n    $ joinlines words.txt Runs as a script (python joinlines.py) in the directory it should act on; the module can also be imported.\n\n'
+# Compatibility launcher: source relocated to miscellaneous_review/joinlines.py.
+from pathlib import Path as _Path
+_source_file = _Path(__file__).parent / 'miscellaneous_review/joinlines.py'
+exec(compile(_source_file.read_bytes(), str(_source_file), 'exec'), globals())
