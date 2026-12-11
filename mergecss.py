@@ -1,20 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/env python
-
-"""
-Merge all CSS files of the current directory into merged.css. Calls cleancss -O2 with duplicate-rule removal over *.css and writes the combined, minified stylesheet to merged.css.
-
-Usage:
-    mergecss
-
-Examples:
-    $ mergecss Runs as a script (python mergecss.py) in the directory it should act on; the module can also be imported.
-
-"""
-
-from __future__ import annotations
-
-from dh import runcmd
-
-if __name__ == "__main__":
-    cmd = ["cleancss", "-O2", "removeDuplicateRules:on", "*.css", "-o", "merged.css"]
-    runcmd(cmd, show_output=True)
+'\nMerge all CSS files of the current directory into merged.css. Calls cleancss -O2 with duplicate-rule removal over *.css and writes the combined, minified stylesheet to merged.css.\n\nUsage:\n    mergecss\n\nExamples:\n    $ mergecss Runs as a script (python mergecss.py) in the directory it should act on; the module can also be imported.\n\n'
+# Compatibility launcher: source relocated to filesystem_cleanup/mergecss.py.
+from pathlib import Path as _Path
+_source_file = _Path(__file__).parent / 'filesystem_cleanup/mergecss.py'
+exec(compile(_source_file.read_bytes(), str(_source_file), 'exec'), globals())

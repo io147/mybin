@@ -1,27 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/env python
-
-"""
-Compress a text file with the LLM-oriented Compressor prompt helper. Reads the given file, runs compression_prompt.Compressor.compress over it and writes the result next to the input with a .compressed suffix.
-
-Usage:
-    comprust FILE
-
-Examples:
-    $ comprust notes.md Runs as a script (python comprust.py) in the directory it should act on; the module can also be imported.
-
-"""
-
-from __future__ import annotations
-from pathlib import Path
-import sys
-
-from compression_prompt import Compressor
-from dh import atomic_write
-
-if __name__ == "__main__":
-    fn = Path(sys.argv[1])
-    text = fn.read_text()
-    c = Compressor()
-    result = Compressor.compress(input_text=text)
-    outf = fn.with_suffix(".compressed")
-    atomic_write(outf, result.compressed_text)
+'\nCompress a text file with the LLM-oriented Compressor prompt helper. Reads the given file, runs compression_prompt.Compressor.compress over it and writes the result next to the input with a .compressed suffix.\n\nUsage:\n    comprust FILE\n\nExamples:\n    $ comprust notes.md Runs as a script (python comprust.py) in the directory it should act on; the module can also be imported.\n\n'
+# Compatibility launcher: source relocated to archive_compression/comprust.py.
+from pathlib import Path as _Path
+_source_file = _Path(__file__).parent / 'archive_compression/comprust.py'
+exec(compile(_source_file.read_bytes(), str(_source_file), 'exec'), globals())

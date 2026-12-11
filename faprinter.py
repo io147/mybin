@@ -1,29 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/env python
-
-"""
-Print a file line by line with correct right-to-left rendering. Each line is passed through faprint (the Persian text shaper) and printed, so mixed Persian/English text keeps its visual order in a terminal.
-
-Usage:
-    faprinter FILE
-
-Examples:
-    $ faprinter poem.txt Runs as a script (python faprinter.py) in the directory it should act on; the module can also be imported.
-
-"""
-
-from __future__ import annotations
-from pathlib import Path
-import sys
-
-from faprint import faprint as pp
-
-
-def ylines(path: Path):
-    with path.open(encoding="utf-8") as f:
-        yield from f
-
-
-if __name__ == "__main__":
-    fn = Path(sys.argv[1])
-    for k in ylines(fn):
-        print(pp(k))
+'\nPrint a file line by line with correct right-to-left rendering. Each line is passed through faprint (the Persian text shaper) and printed, so mixed Persian/English text keeps its visual order in a terminal.\n\nUsage:\n    faprinter FILE\n\nExamples:\n    $ faprinter poem.txt Runs as a script (python faprinter.py) in the directory it should act on; the module can also be imported.\n\n'
+# Compatibility launcher: source relocated to text_language_translation/faprinter.py.
+from pathlib import Path as _Path
+_source_file = _Path(__file__).parent / 'text_language_translation/faprinter.py'
+exec(compile(_source_file.read_bytes(), str(_source_file), 'exec'), globals())
